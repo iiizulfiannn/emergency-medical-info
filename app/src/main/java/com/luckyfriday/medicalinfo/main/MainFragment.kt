@@ -5,6 +5,8 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -48,7 +50,8 @@ class MainFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initMedicalInfoList()
         fabAddData?.setOnClickListener {
-            adapter.addItem(listOf(MedicalInfo()))
+            val bundle = bundleOf("medicalInfoData" to adapter.currentList.toTypedArray())
+            findNavController().navigate(R.id.action_mainFragment_to_inputFragment, bundle)
         }
     }
 
