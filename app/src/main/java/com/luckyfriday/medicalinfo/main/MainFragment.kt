@@ -5,7 +5,11 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.luckyfriday.medicalinfo.R
+import com.luckyfriday.medicalinfo.common.MedicalInfo
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -18,9 +22,11 @@ private const val ARG_PARAM2 = "param2"
  * create an instance of this fragment.
  */
 class MainFragment : Fragment() {
-    // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
+    private val rvMedicalInfo by lazy { view?.findViewById<RecyclerView>(R.id.rv_medical_info) }
+    private val fabAddData by lazy { view?.findViewById<FloatingActionButton>(R.id.fab_add_data) }
+    private val adapter = MedicalInfoAdapter()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +42,35 @@ class MainFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_main, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        initMedicalInfoList()
+        fabAddData?.setOnClickListener {
+            adapter.addItem(listOf(MedicalInfo()))
+        }
+    }
+
+    private fun initMedicalInfoList() {
+        rvMedicalInfo?.layoutManager = LinearLayoutManager(context)
+        rvMedicalInfo?.adapter = adapter
+        adapter.setData(generateDummyData())
+    }
+
+    private fun generateDummyData(): List<MedicalInfo> {
+        return listOf(
+            MedicalInfo(
+                name = "Hospital",
+                address = "Jl. Sudirman111 Gg. Lestarti No. 32, RT 05 / RW 100, Pontianak, Kalbar",
+                phoneNumber = "+6289671578276"
+            ),
+            MedicalInfo(
+                name = "Hospital",
+                address = "Jl. Sudirman222 Gg. Lestarti No. 32, RT 05 / RW 100, Pontianak, Kalbar",
+                phoneNumber = "+6289671578276"
+            ),
+        )
     }
 
     companion object {
