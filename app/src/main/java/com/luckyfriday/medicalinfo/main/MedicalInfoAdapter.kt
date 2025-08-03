@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.luckyfriday.medicalinfo.common.MedicalInfo
 import com.luckyfriday.medicalinfo.R
 
-class MedicalInfoAdapter : ListAdapter<MedicalInfo, MedicalInfoAdapter.MedicalInfoViewHolder>(DiffUtilCallback()) {
+class MedicalInfoAdapter(val listener: MedicalInfoListener) : ListAdapter<MedicalInfo, MedicalInfoAdapter.MedicalInfoViewHolder>(DiffUtilCallback()) {
 
     inner class MedicalInfoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         fun bind(item: MedicalInfo) {
@@ -20,6 +20,10 @@ class MedicalInfoAdapter : ListAdapter<MedicalInfo, MedicalInfoAdapter.MedicalIn
             hospitalNameView.text = item.name
             hospitalAddressView.text = item.address
             hospitalPhoneNumberView.text = item.phoneNumber
+
+            hospitalPhoneNumberView.setOnClickListener {
+                listener.onPhoneNumberClicked(item.phoneNumber.toString())
+            }
         }
     }
 
