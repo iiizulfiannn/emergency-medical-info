@@ -26,9 +26,9 @@ private const val ARG_PARAM2 = "param2"
 class MainFragment : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
-    private val rvMedicalInfo by lazy { view?.findViewById<RecyclerView>(R.id.rv_medical_info) }
-    private val fabAddData by lazy { view?.findViewById<FloatingActionButton>(R.id.fab_add_data) }
-    private val adapter = MedicalInfoAdapter()
+    private lateinit var rvMedicalInfo : RecyclerView
+    private lateinit var fabAddData : FloatingActionButton
+    private lateinit var adapter : MedicalInfoAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,17 +48,34 @@ class MainFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initViews()
         initMedicalInfoList()
-        fabAddData?.setOnClickListener {
+        getDataFromInputFragment()
+        fabAddData.setOnClickListener {
             val bundle = bundleOf("medicalInfoData" to adapter.currentList.toTypedArray())
             findNavController().navigate(R.id.action_mainFragment_to_inputFragment, bundle)
         }
     }
 
+    private fun initViews() {
+        view?.let {
+            rvMedicalInfo = it.findViewById(R.id.rv_medical_info)
+            fabAddData = it.findViewById(R.id.fab_add_data)
+            adapter = MedicalInfoAdapter()
+        }
+    }
+
     private fun initMedicalInfoList() {
-        rvMedicalInfo?.layoutManager = LinearLayoutManager(context)
-        rvMedicalInfo?.adapter = adapter
+        rvMedicalInfo.layoutManager = LinearLayoutManager(context)
+        rvMedicalInfo.adapter = adapter
         adapter.setData(generateDummyData())
+    }
+
+    private fun getDataFromInputFragment() {
+        findNavController().currentBackStackEntry?.savedStateHandle?.getLiveData<List<MedicalInfo>>("resultKey")
+            ?.observe(viewLifecycleOwner) { result ->
+                adapter.setData(result)
+            }
     }
 
     private fun generateDummyData(): List<MedicalInfo> {
